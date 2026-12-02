@@ -19,7 +19,7 @@ window.EDITMORPH = {
     headline: "Your Properties Deserve Better Videos.",
     subheadline: "Turn Property Footage Into Content That Gets Noticed.",
     description: "We transform your raw property footage into premium, attention-grabbing Reels that help real estate agents build their brand, showcase listings and stand out online.",
-    primaryCta: "Get 15 Reels for $699",
+    primaryCta: "Book a Strategy Call",
     secondaryCta: "Watch Our VSL",
     youtubeVideoId: "TWo9U0eds0s",
     vslVideoId: "G8efi3QOOb8",
@@ -27,7 +27,7 @@ window.EDITMORPH = {
     offerCard: {
       title: "THE REAL ESTATE CONTENT SYSTEM",
       detail: "15 Reels / Month",
-      price: "Starting at $699"
+      price: "Custom Quote"
     }
   },
 
@@ -114,13 +114,13 @@ window.EDITMORPH = {
   ],
 
   flagshipOffer: {
-    eyebrow: "THE EDITMORPH SIGNATURE OFFER",
+    eyebrow: "THE EDITMORPH CONTENT SYSTEM",
     headline: "15 Reels. One Month. A Stronger Real Estate Brand.",
     description: "Your monthly real estate content production system. Send us your footage. We handle the editing.",
-    packageName: "REAL ESTATE CONTENT GROWTH SYSTEM",
-    price: "$699",
-    period: "/ MONTH",
-    perUnit: "Approximately $46.60 per Reel.",
+    packageName: "THE EDITMORPH CONTENT SYSTEM",
+    price: "Custom Quote",
+    period: "",
+    perUnit: "Tailored to your content volume, project scope, and goals.",
     included: [
       "15 professionally edited Reels",
       "Attention-grabbing opening hooks",
@@ -134,13 +134,13 @@ window.EDITMORPH = {
       "Consistent monthly content delivery"
     ],
     bonuses: [
-      { title: "15 Reel Hook Ideas", value: "$99" },
-      { title: "Real Estate Instagram Caption Pack", value: "$79" },
-      { title: "Monthly Content Calendar", value: "$99" },
-      { title: "Instagram Profile Content Audit", value: "$99" },
-      { title: "Priority Editing Queue", value: "$149" }
+      { title: "15 Reel Hook Ideas" },
+      { title: "Real Estate Instagram Caption Pack" },
+      { title: "Monthly Content Calendar" },
+      { title: "Instagram Profile Content Audit" },
+      { title: "Priority Editing Queue" }
     ],
-    totalBonusValue: "$525",
+    totalBonusValue: "",
     guarantee: "If your first delivered Reel doesn't meet our agreed editing standards, we'll revise it at no additional cost."
   },
 
@@ -170,8 +170,8 @@ window.EDITMORPH = {
       id: "starter",
       name: "Starter",
       badge: "Getting Started",
-      price: "TBD",
-      period: "/ month",
+      price: "Custom",
+      period: "",
       desc: "For real estate professionals beginning their content journey.",
       features: ["Configurable Reel quantity", "Professional color grading", "Caption overlays", "Platform-ready exports", "One revision round"],
       cta: "Get Started",
@@ -181,39 +181,39 @@ window.EDITMORPH = {
       id: "growth",
       name: "Growth",
       badge: "Most Popular",
-      price: "$699",
-      period: "/ month",
-      desc: "The flagship package. 15 Reels every month with all bonuses included.",
-      features: ["15 professionally edited Reels", "Attention-grabbing hooks", "Animated captions & typography", "Cinematic color grading", "Sound design & music", "Transitions & motion graphics", "9:16 vertical exports", "Social media captions", "Two revision rounds", "All 5 bonuses included"],
-      cta: "Get 15 Reels — $699",
+      price: "Custom",
+      period: "",
+      desc: "The flagship system. 15 Reels every month with all extras included.",
+      features: ["15 professionally edited Reels", "Attention-grabbing hooks", "Animated captions & typography", "Cinematic color grading", "Sound design & music", "Transitions & motion graphics", "9:16 vertical exports", "Social media captions", "Two revision rounds", "All 5 extras included"],
+      cta: "Book a Strategy Call",
       featured: true
     },
     {
       id: "premium",
       name: "Premium",
       badge: "High Volume",
-      price: "TBD",
-      period: "/ month",
+      price: "Custom",
+      period: "",
       desc: "For established agents and agencies that need a higher-volume content operation.",
       features: ["Configurable Reel quantity", "Everything in Growth", "Priority turnaround", "Dedicated editor", "Brand kit development", "Monthly strategy call"],
-      cta: "Contact Us",
+      cta: "Discuss Your Requirements",
       featured: false
     }
   ],
 
   faq: [
-    { q: "What exactly do I get for $699?", a: "You receive 15 professionally edited vertical Reels per month, complete with opening hooks, animated captions, cinematic color grading, sound design, transitions and platform-ready 9:16 exports. You also receive all five bonuses: hook ideas, caption pack, content calendar, profile audit and priority queue access." },
-    { q: "How many Reels will you edit every month?", a: "The Growth plan includes 15 Reels per month. Starter and Premium quantities are configurable based on your needs." },
+    { q: "What is included in the EditMorph Content System?", a: "You receive professionally edited vertical Reels tailored to your monthly volume, complete with opening hooks, animated captions, cinematic color grading, sound design, transitions and platform-ready 9:16 exports. You also receive our five extras: hook ideas, caption pack, content calendar, profile audit and priority queue access." },
+    { q: "How many Reels will you edit every month?", a: "Our flagship monthly system is built around 15 Reels per month, and we also customize monthly volume and deliverables based on your requirements during a strategy call." },
     { q: "Do I need to record the videos myself?", a: "Yes — you provide the raw footage. We handle all post-production editing including color grading, sound design, captions and transitions." },
     { q: "Can you edit drone footage?", a: "Absolutely. We specialize in editing aerial property footage including stabilization, color correction and cinematic speed adjustments." },
     { q: "What type of real estate content do you create?", a: "We create property Reels, luxury property films, drone edits, interior walkthroughs, agent branding videos and social media content — all tailored for real estate professionals." },
     { q: "How do I send my footage?", a: "We provide a private cloud folder (Google Drive, Dropbox or Frame.io) where you can upload your raw footage at any time." },
-    { q: "What is your turnaround time?", a: "Turnaround times are confirmed during onboarding and depend on your plan. We provide clear delivery schedules so you always know when to expect your content." },
-    { q: "How many revisions are included?", a: "The Growth plan includes two revision rounds per video. Additional revisions can be discussed on a case-by-case basis." },
+    { q: "What is your turnaround time?", a: "Turnaround times are confirmed during onboarding and depend on your scope. We provide clear delivery schedules so you always know when to expect your content." },
+    { q: "How many revisions are included?", a: "Our monthly system includes two revision rounds per video. Additional revisions can be discussed on a case-by-case basis." },
     { q: "Do you provide captions?", a: "Yes — every Reel includes animated on-screen captions and we provide written social media captions for each video." },
-    { q: "Can I cancel my monthly subscription?", a: "Yes. There is no long-term contract. You can cancel your subscription at any time." },
+    { q: "Can I cancel my monthly retainer?", a: "Yes. There is no long-term contract. You can pause or cancel your monthly plan at any time." },
     { q: "Do you work with real estate agencies?", a: "Yes — we work with individual agents, brokerages, real estate media companies and property developers." },
-    { q: "How do I get started?", a: "Click any 'Get Started' button to fill out our brief application form. We'll review your submission and reach out to discuss your content needs." }
+    { q: "How do I get started?", a: "Click any 'Book a Strategy Call' or 'Get Started' button to schedule a consultation. We'll discuss your requirements, content volume and goals to build a tailored plan and custom quote." }
   ],
 
   formEndpoint: "", // Configure your backend endpoint or webhook URL here

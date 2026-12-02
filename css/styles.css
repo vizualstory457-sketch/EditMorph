@@ -3470,6 +3470,11 @@ section {
   letter-spacing: -0.04em;
 }
 
+.apex-right-amount.apex-right-custom {
+  font-size: clamp(2rem, 2.8vw, 2.45rem);
+  letter-spacing: -0.03em;
+}
+
 .apex-right-period {
   font-size: 0.95rem;
   font-weight: 700;
@@ -3610,6 +3615,9 @@ section {
   }
   .apex-right-amount {
     font-size: 2.8rem;
+  }
+  .apex-right-amount.apex-right-custom {
+    font-size: 1.85rem;
   }
   .apex-extra-item {
     padding: 9px 11px;

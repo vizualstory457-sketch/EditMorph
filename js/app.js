@@ -245,8 +245,8 @@ function renderOffer() {
           ${o.included.map(item => `<li><span class="check-icon"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span>${item}</li>`).join('')}
         </ul>
 
-        <a href="https://calendly.com/dibendudas4577/30min" target="_blank" rel="noopener noreferrer" class="btn btn-accent btn-lg btn-block open-apply-modal">GET MY 15 REELS — $699</a>
-        <p class="offer-supporting">Monthly subscription. No long-term contract.</p>
+        <a href="https://calendly.com/dibendudas4577/30min" target="_blank" rel="noopener noreferrer" class="btn btn-accent btn-lg btn-block open-apply-modal">DISCUSS YOUR REQUIREMENTS</a>
+        <p class="offer-supporting">Custom monthly plan. No long-term contract.</p>
 
         <div class="guarantee-card">
           <div class="guarantee-title">THE EDITMORPH QUALITY GUARANTEE</div>
@@ -256,17 +256,11 @@ function renderOffer() {
 
       <div class="offer-right">
         <div class="offer-bonuses">
-          <div class="offer-bonuses-title">INCLUDED BONUSES</div>
+          <div class="offer-bonuses-title">EXTRAS INCLUDED</div>
           ${o.bonuses.map((b, i) => `
             <div class="bonus-item">
               <span class="bonus-label"><span class="bonus-num">${String(i + 1).padStart(2, '0')}</span>${b.title}</span>
-              <span class="bonus-value">${b.value}</span>
             </div>`).join('')}
-          <div class="bonus-total">
-            <span class="bonus-total-label">Total Bonus Value</span>
-            <span class="bonus-total-value">${o.totalBonusValue}</span>
-          </div>
-          <p class="bonus-disclaimer">*Estimated marketing values, not cash values. All bonuses are included with the Growth plan at no additional charge.</p>
         </div>
       </div>
     </div>`;
