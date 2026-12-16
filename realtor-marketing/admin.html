@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Lead Management Admin | Dibendu Realtor Marketing</title>
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="theme-color" content="#050811" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/realtor-marketing/styles.css" />
+    <style>
+      .rm-admin-toolbar {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 20px;
+      }
+      .rm-admin-filters {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        flex: 1;
+      }
+      .rm-table-wrap {
+        overflow-x: auto;
+        border: 1px solid var(--rm-border);
+        border-radius: 14px;
+        background: rgba(11, 17, 32, 0.85);
+      }
+      .rm-table {
+        width: 100%;
+        border-collapse: collapse;
+        min-width: 760px;
+      }
+      .rm-table th,
+      .rm-table td {
+        padding: 13px 16px;
+        text-align: left;
+        border-bottom: 1px solid rgba(56, 189, 248, 0.1);
+        font-size: 0.9rem;
+      }
+      .rm-table th {
+        font-size: 0.78rem;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        color: var(--rm-text-muted);
+        background: rgba(5, 8, 17, 0.75);
+      }
+      .rm-badge {
+        display: inline-block;
+        padding: 4px 10px;
+        border-radius: 999px;
+        font-size: 0.76rem;
+        font-weight: 700;
+      }
+      .rm-modal-backdrop {
+        position: fixed;
+        inset: 0;
+        z-index: 100;
+        background: rgba(2, 6, 23, 0.78);
+        backdrop-filter: blur(6px);
+        display: none;
+        align-items: center;
+        justify-content: center;
+        padding: 20px;
+      }
+      .rm-modal-backdrop.is-open {
+        display: flex;
+      }
+      .rm-modal {
+        width: 100%;
+        max-width: 580px;
+        background: #0b1120;
+        border: 1px solid var(--rm-border-strong);
+        border-radius: 18px;
+        padding: 26px;
+      }
+      .rm-detail-grid {
+        display: grid;
+        grid-template-columns: 150px 1fr;
+        gap: 10px 16px;
+        font-size: 0.92rem;
+      }
+      .rm-detail-label {
+        color: var(--rm-text-muted);
+        font-weight: 600;
+      }
+    </style>
+  </head>
+  <body class="rm-body">
+    <div class="rm-bg-glow" aria-hidden="true"></div>
+
+    <header class="rm-header">
+      <div class="rm-container">
+        <nav class="rm-nav" aria-label="Admin Navigation">
+          <a href="/realtor-marketing" class="rm-brand">
+            <span class="rm-brand-mark">DR</span>
+            <span>Dibendu Realtor Marketing — Admin</span>
+          </a>
+          <div style="display: flex; gap: 10px; align-items: center">
+            <a href="/realtor-marketing" class="rm-btn rm-btn-secondary" style="padding: 9px 16px; font-size: 0.85rem">
+              View Landing Page
+            </a>
+            <button
+              type="button"
+              id="rmLogoutBtn"
+              class="rm-btn rm-btn-secondary"
+              style="padding: 9px 16px; font-size: 0.85rem; display: none"
+            >
+              Sign Out
+            </button>
+          </div>
+        </nav>
+      </div>
+    </header>
+
+    <main class="rm-section" style="padding-top: 48px">
+      <div class="rm-container">
+        <!-- Login View -->
+        <section id="rmLoginView" style="max-width: 440px; margin: 40px auto">
+          <div class="rm-form-card">
+            <span class="rm-eyebrow">Protected Access</span>
+            <h1 style="margin: 0 0 8px; font-size: 1.6rem">Lead Management Login</h1>
+            <p style="margin: 0 0 22px; color: var(--rm-text-muted); font-size: 0.92rem">
+              Sign in with your admin password to view and manage leads synced with Google Sheets.
+            </p>
+            <form id="rmAdminLoginForm">
+              <div class="rm-field">
+                <label for="rmAdminPassword">Admin Password</label>
+                <input
+                  class="rm-input"
+                  type="password"
+                  id="rmAdminPassword"
+                  required
+                  autocomplete="current-password"
+                  placeholder="Enter admin password"
+                />
+              </div>
+              <div id="rmLoginError" class="rm-alert rm-alert-error" role="alert"></div>
+              <button type="submit" id="rmLoginSubmit" class="rm-btn rm-btn-primary" style="width: 100%; margin-top: 18px">
+                Sign In
+              </button>
+            </form>
+          </div>
+        </section>
+
+        <!-- Dashboard View -->
+        <section id="rmDashboardView" style="display: none">
+          <div class="rm-admin-toolbar">
+            <div>
+              <h1 style="margin: 0 0 4px; font-size: 1.75rem">Google Sheets Lead Manager</h1>
+              <p style="margin: 0; color: var(--rm-text-muted); font-size: 0.92rem">
+                Search, filter, inspect, and update lead status directly in Google Sheets.
+              </p>
+            </div>
+            <button type="button" id="rmRefreshBtn" class="rm-btn rm-btn-secondary" style="padding: 10px 18px">
+              Refresh Leads
+            </button>
+          </div>
+
+          <div class="rm-admin-toolbar">
+            <div class="rm-admin-filters">
+              <input
+                type="search"
+                id="rmSearchInput"
+                class="rm-input"
+                placeholder="Search by name, email, business, or city..."
+                style="max-width: 340px"
+              />
+              <select id="rmStatusFilter" class="rm-select" style="max-width: 190px">
+                <option value="All">All Statuses</option>
+                <option value="New">New</option>
+                <option value="Contacted">Contacted</option>
+                <option value="Qualified">Qualified</option>
+                <option value="Converted">Converted</option>
+                <option value="Lost">Lost</option>
+              </select>
+            </div>
+            <div id="rmLeadCount" style="color: var(--rm-text-muted); font-size: 0.9rem">0 leads</div>
+          </div>
+
+          <div id="rmAdminError" class="rm-alert rm-alert-error" role="alert" style="margin-bottom: 16px"></div>
+          <div id="rmAdminSuccess" class="rm-alert rm-alert-success" role="status" style="margin-bottom: 16px"></div>
+
+          <div class="rm-table-wrap">
+            <table class="rm-table">
+              <thead>
+                <tr>
+                  <th>Date</th>
+                  <th>Name</th>
+                  <th>Email</th>
+                  <th>Business / City</th>
+                  <th>Type</th>
+                  <th>Status</th>
+                  <th>Details</th>
+                </tr>
+              </thead>
+              <tbody id="rmLeadsTbody"></tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <!-- Lead Details Modal -->
+    <div id="rmDetailModal" class="rm-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="rmModalTitle">
+      <div class="rm-modal">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px">
+          <h2 id="rmModalTitle" style="margin: 0; font-size: 1.3rem">Lead Details</h2>
+          <button type="button" id="rmCloseModal" class="rm-btn rm-btn-secondary" style="padding: 6px 12px">
+            Close
+          </button>
+        </div>
+        <div id="rmModalBody" class="rm-detail-grid"></div>
+      </div>
+    </div>
+
+    <script src="/realtor-marketing/admin.js" defer></script>
+  </body>
+</html>

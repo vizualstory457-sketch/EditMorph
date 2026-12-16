@@ -2,6 +2,11 @@
   "cleanUrls": true,
   "rewrites": [
     { "source": "/api/(.*)", "destination": "/api/$1" },
+    { "source": "/realtor-marketing", "destination": "/realtor-marketing/index.html" },
+    { "source": "/realtor-marketing/thank-you", "destination": "/realtor-marketing/thank-you.html" },
+    { "source": "/realtor-marketing/admin", "destination": "/realtor-marketing/admin.html" },
+    { "source": "/realtor-marketing/privacy", "destination": "/realtor-marketing/privacy.html" },
+    { "source": "/realtor-marketing/terms", "destination": "/realtor-marketing/terms.html" },
     { "source": "/store/access", "destination": "/store/access/index.html" },
     { "source": "/access", "destination": "/store/access/index.html" },
     { "source": "/store/:slug*", "destination": "/store" }
