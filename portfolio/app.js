@@ -11,14 +11,68 @@
     { name: 'Sonny', src: '/Clients/Sonny.png' },
   ];
 
-  // First 2 Vimeo reels live; slots 3-6 ready for remaining 4 videos
+  // All 6 portfolio reels live (3 Vimeo + 3 Wistia) with top-center view badges
   const REEL_ITEMS = [
-    { id: 1, title: 'Reel Edit #1', badge: '263K', tag: 'Click to Play', vimeoId: '1249223480' },
-    { id: 2, title: 'Reel Edit #2', badge: '521K', tag: 'Click to Play', vimeoId: '1249051111' },
-    { id: 3, title: 'Reel Slot #3', badge: '340K', tag: 'Add Vimeo link later', vimeoId: '' },
-    { id: 4, title: 'Reel Slot #4', badge: '198K', tag: 'Add Vimeo link later', vimeoId: '' },
-    { id: 5, title: 'Reel Slot #5', badge: '412K', tag: 'Add Vimeo link later', vimeoId: '' },
-    { id: 6, title: 'Reel Slot #6', badge: '685K', tag: 'Add Vimeo link later', vimeoId: '' },
+    {
+      id: 1,
+      title: 'Reel Edit #1',
+      badge: '263K',
+      tag: 'Click to Play',
+      provider: 'vimeo',
+      videoId: '1249223480',
+      embedUrl: 'https://player.vimeo.com/video/1249223480?autoplay=1&title=0&byline=0&portrait=0',
+      thumbUrl: 'https://vumbnail.com/1249223480.jpg',
+    },
+    {
+      id: 2,
+      title: 'Reel Edit #2',
+      badge: '521K',
+      tag: 'Click to Play',
+      provider: 'vimeo',
+      videoId: '1249051111',
+      embedUrl: 'https://player.vimeo.com/video/1249051111?autoplay=1&title=0&byline=0&portrait=0',
+      thumbUrl: 'https://vumbnail.com/1249051111.jpg',
+    },
+    {
+      id: 3,
+      title: 'Reel Edit #3',
+      badge: '348K',
+      tag: 'Click to Play',
+      provider: 'vimeo',
+      videoId: '1098715708',
+      embedUrl: 'https://player.vimeo.com/video/1098715708?autoplay=1&title=0&byline=0&portrait=0',
+      thumbUrl: 'https://vumbnail.com/1098715708.jpg',
+    },
+    {
+      id: 4,
+      title: 'Reel Edit #4',
+      badge: '419K',
+      tag: 'Click to Play',
+      provider: 'wistia',
+      videoId: '093h3ruij2',
+      embedUrl: 'https://fast.wistia.net/embed/iframe/093h3ruij2?autoPlay=true',
+      thumbUrl: 'https://embed-ssl.wistia.com/deliveries/174409ca63efb03f954d1b7bef86884ce0ef8025.jpg?image_crop_resized=720x1280',
+    },
+    {
+      id: 5,
+      title: 'Reel Edit #5',
+      badge: '612K',
+      tag: 'Click to Play',
+      provider: 'wistia',
+      videoId: 'rmmphx6gwe',
+      embedUrl: 'https://fast.wistia.net/embed/iframe/rmmphx6gwe?autoPlay=true',
+      thumbUrl: 'https://embed-ssl.wistia.com/deliveries/8f13eed479b2963c0cc1428856b30784889b666b.jpg?image_crop_resized=720x1280',
+    },
+    {
+      id: 6,
+      title: 'Reel Edit #6',
+      badge: '784K',
+      tag: 'Click to Play',
+      provider: 'wistia',
+      videoId: 'msmn645qqa',
+      embedUrl: 'https://fast.wistia.net/embed/iframe/msmn645qqa?autoPlay=true',
+      thumbUrl: 'https://embed-ssl.wistia.com/deliveries/8d5e8ec4075326054f0c4047934861889d80a64e.jpg?image_crop_resized=720x1280',
+    },
   ];
 
   // 1. Inline Hero YouTube VSL (starts playing directly inside the card, no popup)
@@ -76,35 +130,33 @@
     }
   }
 
-  // 3. Portfolio 6-Card Grid (2 Live Vimeo Reels playing inline + 4 upcoming slots)
+  // 3. Portfolio 6-Card Grid (all 6 reels play inline)
   const reelGrid = document.getElementById('pfReelGrid');
   if (reelGrid) {
     REEL_ITEMS.forEach((item) => {
       const card = document.createElement('div');
-      card.className = item.vimeoId ? 'pf-reel-card' : 'pf-reel-card is-placeholder';
+      card.className = 'pf-reel-card';
+      card.setAttribute('role', 'button');
+      card.setAttribute('tabindex', '0');
+      card.setAttribute('aria-label', `Play ${item.title}`);
 
-      if (item.vimeoId) {
-        card.setAttribute('role', 'button');
-        card.setAttribute('tabindex', '0');
-        card.setAttribute('aria-label', `Play ${item.title}`);
+      const thumb = document.createElement('img');
+      thumb.className = 'pf-reel-thumb';
+      thumb.alt = item.title;
+      thumb.loading = 'lazy';
+      thumb.src = item.thumbUrl;
+      thumb.onerror = () => {
+        thumb.style.display = 'none';
+      };
 
-        const thumb = document.createElement('img');
-        thumb.className = 'pf-reel-thumb';
-        thumb.alt = item.title;
-        thumb.loading = 'lazy';
-        thumb.src = `https://vumbnail.com/${item.vimeoId}.jpg`;
-        thumb.onerror = () => {
-          thumb.style.display = 'none';
-        };
+      const scrim = document.createElement('div');
+      scrim.className = 'pf-reel-scrim';
+      scrim.setAttribute('aria-hidden', 'true');
 
-        const scrim = document.createElement('div');
-        scrim.className = 'pf-reel-scrim';
-        scrim.setAttribute('aria-hidden', 'true');
+      card.append(thumb, scrim);
 
-        card.append(thumb, scrim);
-
-        // Also try official Vimeo oEmbed thumbnail for crispest cover
-        fetch(`https://vimeo.com/api/oembed.json?url=https://vimeo.com/${item.vimeoId}`)
+      if (item.provider === 'vimeo') {
+        fetch(`https://vimeo.com/api/oembed.json?url=https://vimeo.com/${item.videoId}`)
           .then((r) => (r.ok ? r.json() : null))
           .then((data) => {
             if (data && data.thumbnail_url && !card.classList.contains('is-playing')) {
@@ -125,7 +177,6 @@
 
       const play = document.createElement('div');
       play.className = 'pf-reel-play';
-      if (!item.vimeoId) play.style.opacity = '0.35';
       const tri = document.createElement('span');
       tri.className = 'pf-play-triangle';
       play.appendChild(tri);
@@ -142,31 +193,29 @@
 
       card.append(views, play, meta);
 
-      if (item.vimeoId) {
-        const startReel = () => {
-          if (card.classList.contains('is-playing')) return;
-          card.classList.add('is-playing');
-          card.removeAttribute('role');
-          card.removeAttribute('tabindex');
-          card.innerHTML = '';
+      const startReel = () => {
+        if (card.classList.contains('is-playing')) return;
+        card.classList.add('is-playing');
+        card.removeAttribute('role');
+        card.removeAttribute('tabindex');
+        card.innerHTML = '';
 
-          const iframe = document.createElement('iframe');
-          iframe.className = 'pf-inline-iframe';
-          iframe.src = `https://player.vimeo.com/video/${item.vimeoId}?autoplay=1&title=0&byline=0&portrait=0`;
-          iframe.title = item.title;
-          iframe.allow = 'autoplay; fullscreen; picture-in-picture';
-          iframe.allowFullscreen = true;
-          card.appendChild(iframe);
-        };
+        const iframe = document.createElement('iframe');
+        iframe.className = 'pf-inline-iframe';
+        iframe.src = item.embedUrl;
+        iframe.title = item.title;
+        iframe.allow = 'autoplay; fullscreen; picture-in-picture';
+        iframe.allowFullscreen = true;
+        card.appendChild(iframe);
+      };
 
-        card.addEventListener('click', startReel);
-        card.addEventListener('keydown', (e) => {
-          if (e.key === 'Enter' || e.key === ' ') {
-            e.preventDefault();
-            startReel();
-          }
-        });
-      }
+      card.addEventListener('click', startReel);
+      card.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          startReel();
+        }
+      });
 
       reelGrid.appendChild(card);
     });
