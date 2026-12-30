@@ -66,7 +66,7 @@
     {
       id: 6,
       title: 'Reel Edit #6',
-      badge: '784K',
+      badge: '93K',
       tag: 'Click to Play',
       provider: 'wistia',
       videoId: 'msmn645qqa',
