@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Video Editing Portfolio | Stop The Scroll &amp; Drive Results</title>
+    <meta
+      name="description"
+      content="Most editors make your videos look good. I make them perform. High-quality editing that builds your brand and gets people to act."
+    />
+    <meta name="theme-color" content="#050507" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/portfolio/styles.css" />
+  </head>
+  <body class="pf-body">
+    <main class="pf-page">
+      <div class="pf-wrap">
+        <!-- Hero Section -->
+        <section class="pf-hero" aria-label="Hero">
+          <h1 class="pf-hero-title">
+            Make Your Reels Stop The<br />
+            Scroll &amp; <span class="pf-accent">Drive Results</span>
+          </h1>
+          <p class="pf-hero-sub">
+            Most editors make your videos look good. I make them perform. High-quality editing that builds your brand and gets people to act.
+          </p>
+
+          <div
+            class="pf-vsl-card"
+            id="pfHeroVsl"
+            role="button"
+            tabindex="0"
+            aria-label="Play intro video"
+          >
+            <div class="pf-vsl-inner">
+              <span class="pf-play-btn" aria-hidden="true">
+                <span class="pf-play-triangle"></span>
+              </span>
+              <span class="pf-vsl-label">Watch Portfolio Intro Video</span>
+            </div>
+          </div>
+
+          <button type="button" class="pf-cta-btn" data-book-call>Book A Call</button>
+        </section>
+
+        <!-- Portfolio Grid Section -->
+        <section class="pf-portfolio" aria-label="My Best Work">
+          <div class="pf-eyebrow-line">Portfolio</div>
+          <h2 class="pf-section-title">My Best Work</h2>
+
+          <div class="pf-reel-grid" id="pfReelGrid"></div>
+
+          <button type="button" class="pf-cta-btn" data-book-call>Book A Call</button>
+        </section>
+
+        <!-- Final CTA Section -->
+        <section class="pf-final-cta" aria-label="Book a Call">
+          <h2 class="pf-final-title">
+            What are you <span class="pf-accent">waiting for?</span>
+          </h2>
+          <p class="pf-final-sub">
+            You've seen the work. You know what's possible. The only question is: are you ready to take action? ⚡
+          </p>
+          <button type="button" class="pf-cta-btn" data-book-call>Book A Call</button>
+        </section>
+      </div>
+    </main>
+
+    <!-- Video Preview Modal -->
+    <div id="pfVideoModal" class="pf-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="pfVideoModalTitle">
+      <div class="pf-modal">
+        <div class="pf-modal-head">
+          <h3 id="pfVideoModalTitle" class="pf-modal-title">Video Preview</h3>
+          <button type="button" class="pf-modal-close" id="pfCloseVideoModal">Close</button>
+        </div>
+        <div id="pfVideoStage" class="pf-video-stage"></div>
+      </div>
+    </div>
+
+    <!-- Book A Call Modal -->
+    <div id="pfCallModal" class="pf-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="pfCallModalTitle">
+      <div class="pf-modal">
+        <div class="pf-modal-head">
+          <h3 id="pfCallModalTitle" class="pf-modal-title">Book A Strategy Call</h3>
+          <button type="button" class="pf-modal-close" id="pfCloseCallModal">Close</button>
+        </div>
+        <p style="margin: 0; color: var(--pf-text-muted); font-size: 0.92rem">
+          Choose how you'd like to book your call or connect directly:
+        </p>
+        <div class="pf-booking-links">
+          <a
+            href="/realtor-marketing"
+            class="pf-booking-link"
+          >
+            <span>Request Free Growth Strategy Form</span>
+            <span class="pf-accent">Open →</span>
+          </a>
+          <a
+            href="https://www.instagram.com/dibendu.realtormarketing/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="pf-booking-link"
+          >
+            <span>DM on Instagram (@dibendu.realtormarketing)</span>
+            <span class="pf-accent">Open →</span>
+          </a>
+          <a
+            href="#calendly-link-placeholder"
+            class="pf-booking-link"
+            onclick="event.preventDefault(); alert('Add your Calendly URL in portfolio/index.html or portfolio/app.js');"
+          >
+            <span>Schedule via Calendly (Add Your Link)</span>
+            <span class="pf-accent">Placeholder</span>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <script src="/portfolio/app.js" defer></script>
+  </body>
+</html>
