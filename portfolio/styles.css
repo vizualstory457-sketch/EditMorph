@@ -31,14 +31,23 @@ body.pf-body {
 .pf-page {
   position: relative;
   min-height: 100vh;
+  width: 100%;
+  overflow-x: clip;
   display: flex;
   flex-direction: column;
   align-items: center;
-  padding: 56px 20px 96px;
+  padding: 56px 24px 96px;
   background:
     radial-gradient(60% 30% at 50% 24%, rgba(0, 102, 255, 0.14), transparent 70%),
     radial-gradient(80% 42% at 50% 100%, rgba(0, 102, 255, 0.34), transparent 70%),
     var(--pf-bg);
+}
+
+.pf-cta-btn,
+.pf-vsl-card,
+.pf-reel-card {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
 }
 
 .pf-wrap {
@@ -606,21 +615,165 @@ body.pf-body {
   background: rgba(0, 102, 255, 0.12);
 }
 
-@media (max-width: 680px) {
+/* Laptop (1024px and below) */
+@media (max-width: 1024px) {
   .pf-page {
-    padding: 40px 16px 76px;
+    padding: 48px 24px 84px;
+  }
+
+  .pf-wrap {
+    max-width: 720px;
+  }
+
+  .pf-partner-card {
+    width: 260px;
+    min-width: 260px;
+    height: 82px;
+    padding: 10px 20px;
+  }
+
+  .pf-partner-logo {
+    max-height: 60px;
+    max-width: 215px;
+  }
+}
+
+/* Tablet (768px and below) */
+@media (max-width: 768px) {
+  .pf-page {
+    padding: 44px 18px 78px;
+  }
+
+  .pf-vsl-card {
+    max-width: 100%;
+    margin-bottom: 22px;
+  }
+
+  .pf-partners-section {
+    margin-top: 56px;
+  }
+
+  .pf-marquee-track,
+  .pf-marquee-group {
+    gap: 16px;
+  }
+
+  .pf-partner-card {
+    width: 225px;
+    min-width: 225px;
+    height: 74px;
+    padding: 10px 16px;
+    border-radius: 14px;
+  }
+
+  .pf-partner-logo {
+    max-height: 54px;
+    max-width: 185px;
+  }
+
+  .pf-portfolio {
+    margin-top: 58px;
   }
 
   .pf-reel-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 12px;
-  }
-
-  .pf-portfolio {
-    margin-top: 64px;
+    gap: 14px;
   }
 
   .pf-final-cta {
-    margin-top: 72px;
+    margin-top: 68px;
+  }
+}
+
+/* Mobile (540px and below) */
+@media (max-width: 540px) {
+  .pf-page {
+    padding: 34px 14px 68px;
+  }
+
+  .pf-hero-title {
+    font-size: clamp(1.7rem, 7.2vw, 2.15rem);
+    margin-bottom: 12px;
+  }
+
+  .pf-hero-sub {
+    font-size: 0.9rem;
+    margin-bottom: 22px;
+  }
+
+  .pf-vsl-card {
+    border-radius: 12px;
+  }
+
+  .pf-play-btn {
+    width: 52px;
+    height: 52px;
+  }
+
+  .pf-play-triangle {
+    border-width: 9px 0 9px 15px;
+  }
+
+  .pf-vsl-label {
+    font-size: 0.7rem;
+    padding: 4px 10px;
+  }
+
+  .pf-cta-btn {
+    width: 100%;
+    max-width: 245px;
+    height: 46px;
+  }
+
+  .pf-marquee-track {
+    animation-duration: 24s;
+  }
+
+  .pf-partner-card {
+    width: 196px;
+    min-width: 196px;
+    height: 66px;
+    padding: 8px 14px;
+  }
+
+  .pf-partner-logo {
+    max-height: 48px;
+    max-width: 162px;
+  }
+
+  .pf-reel-grid {
+    gap: 10px;
+    margin-bottom: 26px;
+  }
+
+  .pf-reel-card {
+    border-radius: 12px;
+    padding: 10px 8px;
+  }
+
+  .pf-reel-views {
+    font-size: 0.68rem;
+    padding: 3px 8px;
+  }
+
+  .pf-reel-play {
+    width: 40px;
+    height: 40px;
+  }
+
+  .pf-reel-play .pf-play-triangle {
+    border-width: 7px 0 7px 12px;
+  }
+
+  .pf-reel-title {
+    font-size: 0.76rem;
+  }
+
+  .pf-reel-tag {
+    font-size: 0.65rem;
+  }
+
+  .pf-final-cta {
+    margin-top: 56px;
   }
 }
