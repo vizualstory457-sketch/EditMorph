@@ -777,3 +777,54 @@ body.pf-body {
     margin-top: 56px;
   }
 }
+
+/* Computer / Desktop (1280px and above) */
+@media (min-width: 1280px) {
+  .pf-page {
+    padding: 68px 32px 112px;
+  }
+
+  .pf-wrap {
+    max-width: 920px;
+  }
+
+  .pf-hero-title {
+    max-width: 700px;
+    font-size: 3.25rem;
+  }
+
+  .pf-hero-sub {
+    max-width: 580px;
+    font-size: 1.02rem;
+  }
+
+  .pf-vsl-card {
+    max-width: 680px;
+  }
+
+  .pf-reel-grid {
+    gap: 22px;
+  }
+
+  .pf-partner-card {
+    width: 320px;
+    min-width: 320px;
+    height: 96px;
+  }
+}
+
+/* Large Computer / Ultrawide (1600px and above) */
+@media (min-width: 1600px) {
+  .pf-wrap {
+    max-width: 1020px;
+  }
+
+  .pf-vsl-card {
+    max-width: 740px;
+  }
+
+  .pf-marquee-wrap {
+    max-width: 1520px;
+    margin: 0 auto;
+  }
+}
