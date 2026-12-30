@@ -13,12 +13,12 @@
 
   // First 2 Vimeo reels live; slots 3-6 ready for remaining 4 videos
   const REEL_ITEMS = [
-    { id: 1, title: 'Reel Edit #1', badge: 'Featured', tag: 'Click to Play', vimeoId: '1249223480' },
-    { id: 2, title: 'Reel Edit #2', badge: 'Featured', tag: 'Click to Play', vimeoId: '1249051111' },
-    { id: 3, title: 'Reel Slot #3', badge: 'Next Slot', tag: 'Add Vimeo link later', vimeoId: '' },
-    { id: 4, title: 'Reel Slot #4', badge: 'Next Slot', tag: 'Add Vimeo link later', vimeoId: '' },
-    { id: 5, title: 'Reel Slot #5', badge: 'Next Slot', tag: 'Add Vimeo link later', vimeoId: '' },
-    { id: 6, title: 'Reel Slot #6', badge: 'Next Slot', tag: 'Add Vimeo link later', vimeoId: '' },
+    { id: 1, title: 'Reel Edit #1', badge: '263K', tag: 'Click to Play', vimeoId: '1249223480' },
+    { id: 2, title: 'Reel Edit #2', badge: '521K', tag: 'Click to Play', vimeoId: '1249051111' },
+    { id: 3, title: 'Reel Slot #3', badge: '340K', tag: 'Add Vimeo link later', vimeoId: '' },
+    { id: 4, title: 'Reel Slot #4', badge: '198K', tag: 'Add Vimeo link later', vimeoId: '' },
+    { id: 5, title: 'Reel Slot #5', badge: '412K', tag: 'Add Vimeo link later', vimeoId: '' },
+    { id: 6, title: 'Reel Slot #6', badge: '685K', tag: 'Add Vimeo link later', vimeoId: '' },
   ];
 
   // 1. Inline Hero YouTube VSL (starts playing directly inside the card, no popup)
@@ -117,7 +117,11 @@
 
       const views = document.createElement('div');
       views.className = 'pf-reel-views';
-      views.textContent = item.vimeoId ? `▶ ${item.badge}` : item.badge;
+      views.innerHTML =
+        '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>';
+      const viewsText = document.createElement('span');
+      viewsText.textContent = item.badge;
+      views.appendChild(viewsText);
 
       const play = document.createElement('div');
       play.className = 'pf-reel-play';
