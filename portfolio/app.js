@@ -1,89 +1,127 @@
 (function () {
-  // Replace videoUrl with your Vimeo/YouTube embed URL or MP4 URL when ready
-  const HERO_VSL = {
-    title: 'Portfolio Intro — High-Retention Editing System',
-    videoUrl: '',
-  };
+  const HERO_YOUTUBE_ID = 'G8efi3QOOb8';
 
-  const REEL_ITEMS = [
-    { id: 1, title: 'Reel Showcase #1', views: 'Featured', tag: 'Hook + Retention Edit', videoUrl: '' },
-    { id: 2, title: 'Reel Showcase #2', views: 'Featured', tag: 'Talking Head + B-Roll', videoUrl: '' },
-    { id: 3, title: 'Reel Showcase #3', views: 'Featured', tag: 'Sound Design + Captions', videoUrl: '' },
-    { id: 4, title: 'Reel Showcase #4', views: 'Featured', tag: 'Real Estate Brand Reel', videoUrl: '' },
-    { id: 5, title: 'Reel Showcase #5', views: 'Featured', tag: 'Motion Graphics Cut', videoUrl: '' },
-    { id: 6, title: 'Reel Showcase #6', views: 'Featured', tag: 'Direct-Response Reel', videoUrl: '' },
+  const PARTNERS = [
+    { name: 'Devin', src: '/Clients/Devin.png' },
+    { name: 'Dib', src: '/Clients/Dib.png' },
+    { name: 'Mota', src: '/Clients/Mota.png' },
+    { name: 'Paritosh', src: '/Clients/Paritosh.png' },
+    { name: 'Prateek', src: '/Clients/Prateek.png' },
+    { name: 'Shweena', src: '/Clients/Shweena.png' },
+    { name: 'Sonny', src: '/Clients/Sonny.png' },
   ];
 
-  const reelGrid = document.getElementById('pfReelGrid');
-  const videoModal = document.getElementById('pfVideoModal');
-  const videoModalTitle = document.getElementById('pfVideoModalTitle');
-  const videoStage = document.getElementById('pfVideoStage');
-  const closeVideoBtn = document.getElementById('pfCloseVideoModal');
+  // First 2 Vimeo reels live; slots 3-6 ready for remaining 4 videos
+  const REEL_ITEMS = [
+    { id: 1, title: 'Reel Edit #1', badge: 'Featured', tag: 'Click to Play', vimeoId: '1249223480' },
+    { id: 2, title: 'Reel Edit #2', badge: 'Featured', tag: 'Click to Play', vimeoId: '1249051111' },
+    { id: 3, title: 'Reel Slot #3', badge: 'Next Slot', tag: 'Add Vimeo link later', vimeoId: '' },
+    { id: 4, title: 'Reel Slot #4', badge: 'Next Slot', tag: 'Add Vimeo link later', vimeoId: '' },
+    { id: 5, title: 'Reel Slot #5', badge: 'Next Slot', tag: 'Add Vimeo link later', vimeoId: '' },
+    { id: 6, title: 'Reel Slot #6', badge: 'Next Slot', tag: 'Add Vimeo link later', vimeoId: '' },
+  ];
 
-  const callModal = document.getElementById('pfCallModal');
-  const closeCallBtn = document.getElementById('pfCloseCallModal');
+  // 1. Inline Hero YouTube VSL (starts playing directly inside the card, no popup)
+  const heroVsl = document.getElementById('pfHeroVsl');
+  if (heroVsl) {
+    const startHeroVsl = () => {
+      if (heroVsl.classList.contains('is-playing')) return;
+      heroVsl.classList.add('is-playing');
+      heroVsl.removeAttribute('role');
+      heroVsl.removeAttribute('tabindex');
+      heroVsl.innerHTML = '';
 
-  function openVideoModal(title, videoUrl, vertical) {
-    if (!videoModal || !videoStage || !videoModalTitle) return;
-    videoModalTitle.textContent = title;
-    videoStage.classList.toggle('is-vertical', Boolean(vertical));
-    videoStage.innerHTML = '';
+      const iframe = document.createElement('iframe');
+      iframe.className = 'pf-inline-iframe';
+      iframe.src = `https://www.youtube.com/embed/${HERO_YOUTUBE_ID}?autoplay=1&rel=0&playsinline=1`;
+      iframe.title = 'Portfolio VSL';
+      iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+      iframe.allowFullscreen = true;
+      heroVsl.appendChild(iframe);
+    };
 
-    if (videoUrl) {
-      if (/\.(mp4|webm|mov)(\?|$)/i.test(videoUrl)) {
-        const vid = document.createElement('video');
-        vid.src = videoUrl;
-        vid.controls = true;
-        vid.autoplay = true;
-        vid.style.width = '100%';
-        vid.style.height = '100%';
-        vid.style.borderRadius = '12px';
-        videoStage.appendChild(vid);
-      } else {
-        const iframe = document.createElement('iframe');
-        iframe.src = videoUrl;
-        iframe.allow = 'autoplay; fullscreen; picture-in-picture';
-        iframe.allowFullscreen = true;
-        iframe.style.width = '100%';
-        iframe.style.height = '100%';
-        iframe.style.border = '0';
-        iframe.style.borderRadius = '12px';
-        videoStage.appendChild(iframe);
+    heroVsl.addEventListener('click', startHeroVsl);
+    heroVsl.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        startHeroVsl();
       }
-    } else {
-      const strong = document.createElement('strong');
-      strong.style.color = '#ffffff';
-      strong.style.marginBottom = '8px';
-      strong.textContent = title;
-      const p = document.createElement('p');
-      p.style.margin = '0';
-      p.textContent = 'Video slot ready — add your Vimeo, YouTube, or MP4 URL in portfolio/app.js.';
-      videoStage.append(strong, p);
+    });
+  }
+
+  // 2. Trusted Creative Partners Infinite 3-Set Sliding Marquee
+  const partnersTrack = document.getElementById('pfPartnersTrack');
+  if (partnersTrack) {
+    for (let setIdx = 0; setIdx < 3; setIdx += 1) {
+      const group = document.createElement('div');
+      group.className = 'pf-marquee-group';
+      if (setIdx > 0) group.setAttribute('aria-hidden', 'true');
+
+      PARTNERS.forEach((partner) => {
+        const card = document.createElement('div');
+        card.className = 'pf-partner-card';
+        card.title = partner.name;
+
+        const img = document.createElement('img');
+        img.src = partner.src;
+        img.alt = setIdx === 0 ? partner.name : '';
+        img.loading = 'lazy';
+        img.className = 'pf-partner-logo';
+
+        card.appendChild(img);
+        group.appendChild(card);
+      });
+
+      partnersTrack.appendChild(group);
     }
-
-    videoModal.classList.add('is-open');
   }
 
-  function closeVideoModal() {
-    if (!videoModal || !videoStage) return;
-    videoModal.classList.remove('is-open');
-    videoStage.innerHTML = '';
-  }
-
+  // 3. Portfolio 6-Card Grid (2 Live Vimeo Reels playing inline + 4 upcoming slots)
+  const reelGrid = document.getElementById('pfReelGrid');
   if (reelGrid) {
     REEL_ITEMS.forEach((item) => {
       const card = document.createElement('div');
-      card.className = 'pf-reel-card';
-      card.setAttribute('role', 'button');
-      card.setAttribute('tabindex', '0');
-      card.setAttribute('aria-label', `Preview ${item.title}`);
+      card.className = item.vimeoId ? 'pf-reel-card' : 'pf-reel-card is-placeholder';
+
+      if (item.vimeoId) {
+        card.setAttribute('role', 'button');
+        card.setAttribute('tabindex', '0');
+        card.setAttribute('aria-label', `Play ${item.title}`);
+
+        const thumb = document.createElement('img');
+        thumb.className = 'pf-reel-thumb';
+        thumb.alt = item.title;
+        thumb.loading = 'lazy';
+        thumb.src = `https://vumbnail.com/${item.vimeoId}.jpg`;
+        thumb.onerror = () => {
+          thumb.style.display = 'none';
+        };
+
+        const scrim = document.createElement('div');
+        scrim.className = 'pf-reel-scrim';
+        scrim.setAttribute('aria-hidden', 'true');
+
+        card.append(thumb, scrim);
+
+        // Also try official Vimeo oEmbed thumbnail for crispest cover
+        fetch(`https://vimeo.com/api/oembed.json?url=https://vimeo.com/${item.vimeoId}`)
+          .then((r) => (r.ok ? r.json() : null))
+          .then((data) => {
+            if (data && data.thumbnail_url && !card.classList.contains('is-playing')) {
+              thumb.src = data.thumbnail_url;
+              thumb.style.display = 'block';
+            }
+          })
+          .catch(() => {});
+      }
 
       const views = document.createElement('div');
       views.className = 'pf-reel-views';
-      views.textContent = `👁 ${item.views}`;
+      views.textContent = item.vimeoId ? `▶ ${item.badge}` : item.badge;
 
       const play = document.createElement('div');
       play.className = 'pf-reel-play';
+      if (!item.vimeoId) play.style.opacity = '0.35';
       const tri = document.createElement('span');
       tri.className = 'pf-play-triangle';
       play.appendChild(tri);
@@ -99,35 +137,40 @@
       meta.append(titleEl, tagEl);
 
       card.append(views, play, meta);
-      card.addEventListener('click', () => openVideoModal(item.title, item.videoUrl, true));
-      card.addEventListener('keydown', (e) => {
-        if (e.key === 'Enter' || e.key === ' ') {
-          e.preventDefault();
-          openVideoModal(item.title, item.videoUrl, true);
-        }
-      });
+
+      if (item.vimeoId) {
+        const startReel = () => {
+          if (card.classList.contains('is-playing')) return;
+          card.classList.add('is-playing');
+          card.removeAttribute('role');
+          card.removeAttribute('tabindex');
+          card.innerHTML = '';
+
+          const iframe = document.createElement('iframe');
+          iframe.className = 'pf-inline-iframe';
+          iframe.src = `https://player.vimeo.com/video/${item.vimeoId}?autoplay=1&title=0&byline=0&portrait=0`;
+          iframe.title = item.title;
+          iframe.allow = 'autoplay; fullscreen; picture-in-picture';
+          iframe.allowFullscreen = true;
+          card.appendChild(iframe);
+        };
+
+        card.addEventListener('click', startReel);
+        card.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            startReel();
+          }
+        });
+      }
 
       reelGrid.appendChild(card);
     });
   }
 
-  const heroVsl = document.getElementById('pfHeroVsl');
-  if (heroVsl) {
-    heroVsl.addEventListener('click', () => openVideoModal(HERO_VSL.title, HERO_VSL.videoUrl, false));
-    heroVsl.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter' || e.key === ' ') {
-        e.preventDefault();
-        openVideoModal(HERO_VSL.title, HERO_VSL.videoUrl, false);
-      }
-    });
-  }
-
-  if (closeVideoBtn && videoModal) {
-    closeVideoBtn.addEventListener('click', closeVideoModal);
-    videoModal.addEventListener('click', (e) => {
-      if (e.target === videoModal) closeVideoModal();
-    });
-  }
+  // 4. Book A Call Modal
+  const callModal = document.getElementById('pfCallModal');
+  const closeCallBtn = document.getElementById('pfCloseCallModal');
 
   document.querySelectorAll('[data-book-call]').forEach((btn) => {
     btn.addEventListener('click', () => {

@@ -35,17 +35,37 @@
             id="pfHeroVsl"
             role="button"
             tabindex="0"
-            aria-label="Play intro video"
+            aria-label="Play VSL video inline"
           >
+            <img
+              src="https://i.ytimg.com/vi/G8efi3QOOb8/maxresdefault.jpg"
+              onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/G8efi3QOOb8/hqdefault.jpg';"
+              alt="Portfolio VSL Preview"
+              class="pf-vsl-thumb"
+            />
+            <div class="pf-vsl-scrim" aria-hidden="true"></div>
             <div class="pf-vsl-inner">
               <span class="pf-play-btn" aria-hidden="true">
                 <span class="pf-play-triangle"></span>
               </span>
-              <span class="pf-vsl-label">Watch Portfolio Intro Video</span>
+              <span class="pf-vsl-label">Click to Play VSL</span>
             </div>
           </div>
 
           <button type="button" class="pf-cta-btn" data-book-call>Book A Call</button>
+        </section>
+
+        <!-- Trusted Creative Partners Sliding Marquee -->
+        <section class="pf-partners-section" aria-label="Trusted Creative Partners">
+          <div class="pf-partners-header">
+            <div class="pf-partners-eyebrow">TRUSTED CREATIVE PARTNERS</div>
+            <p class="pf-partners-sub">
+              Building better content experiences with ambitious creators and brands.
+            </p>
+          </div>
+          <div class="pf-marquee-wrap" role="region" aria-label="Client showcase slider">
+            <div class="pf-marquee-track" id="pfPartnersTrack"></div>
+          </div>
         </section>
 
         <!-- Portfolio Grid Section -->
