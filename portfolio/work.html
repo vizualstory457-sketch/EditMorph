@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>More Work | Video Editing Portfolio</title>
+    <meta
+      name="description"
+      content="Explore categorized short-form video edits across Talking Head & Motion Graphics, UGC & Healthcare Content, and Local Business & Real Estate."
+    />
+    <meta name="theme-color" content="#050507" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/portfolio/styles.css" />
+  </head>
+  <body class="pf-body">
+    <main class="pf-page">
+      <div class="pf-wrap" style="max-width: 1040px">
+        <div class="pf-work-topbar">
+          <a href="/portfolio" class="pf-back-btn">← Back to Portfolio</a>
+          <a
+            href="https://calendly.com/dibendudas4577/30min"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="pf-cta-btn"
+            style="width: 170px; height: 40px; font-size: 0.85rem"
+          >Book A Call</a>
+        </div>
+
+        <section class="pf-hero" aria-label="All Portfolio Work">
+          <div class="pf-eyebrow-line">Full Showcase</div>
+          <h1 class="pf-hero-title">
+            All Video <span class="pf-accent">Categories</span>
+          </h1>
+          <p class="pf-hero-sub" style="margin-bottom: 10px">
+            Videos play continuously in mute mode. Tap the sound button on any video to unmute or mute it.
+          </p>
+
+          <div class="pf-filter-bar" id="pfFilterBar" role="tablist" aria-label="Filter by category">
+            <button type="button" class="pf-filter-pill is-active" data-cat="all">All Categories</button>
+            <button type="button" class="pf-filter-pill" data-cat="talking-head">Talking Head &amp; Motion Graphics</button>
+            <button type="button" class="pf-filter-pill" data-cat="ugc-healthcare">UGC &amp; Healthcare Content</button>
+            <button type="button" class="pf-filter-pill" data-cat="local-realestate">Local Business &amp; Real Estate</button>
+          </div>
+        </section>
+
+        <div id="pfCategoriesRoot" style="width: 100%"></div>
+
+        <section class="pf-final-cta" aria-label="Book a Call" style="margin-top: 40px">
+          <h2 class="pf-final-title">
+            Ready to <span class="pf-accent">work together?</span>
+          </h2>
+          <p class="pf-final-sub">
+            Book a 30-minute discovery call and let's build high-performing reels for your brand.
+          </p>
+          <a
+            href="https://calendly.com/dibendudas4577/30min"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="pf-cta-btn"
+          >Book A Call</a>
+        </section>
+      </div>
+    </main>
+
+    <script src="https://player.vimeo.com/api/player.js" defer></script>
+    <script src="/portfolio/work.js" defer></script>
+  </body>
+</html>
