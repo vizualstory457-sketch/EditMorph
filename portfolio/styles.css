@@ -1100,6 +1100,10 @@ body.pf-body {
   transform-origin: 50% 35%;
 }
 
+.pf-team-avatar-bw {
+  filter: grayscale(100%) contrast(1.08);
+}
+
 .pf-team-name {
   margin: 0 0 4px;
   font-size: 0.96rem;
