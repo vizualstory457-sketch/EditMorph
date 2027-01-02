@@ -1094,6 +1094,12 @@ body.pf-body {
   background: #0b0d13;
 }
 
+.pf-team-avatar-closeup {
+  object-position: 50% 28%;
+  transform: scale(1.12);
+  transform-origin: 50% 35%;
+}
+
 .pf-team-name {
   margin: 0 0 4px;
   font-size: 0.96rem;
