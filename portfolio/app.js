@@ -1,5 +1,5 @@
 (function () {
-  const HERO_YOUTUBE_ID = 'G8efi3QOOb8';
+  const HERO_VSL_EMBED_URL = 'https://fast.wistia.net/embed/iframe/vrrin8295w?autoPlay=true';
 
   const PARTNERS = [
     { name: 'Devin', src: '/Clients/Devin.png' },
@@ -87,9 +87,9 @@
 
       const iframe = document.createElement('iframe');
       iframe.className = 'pf-inline-iframe';
-      iframe.src = `https://www.youtube.com/embed/${HERO_YOUTUBE_ID}?autoplay=1&rel=0&playsinline=1`;
-      iframe.title = 'Portfolio VSL';
-      iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+      iframe.src = HERO_VSL_EMBED_URL;
+      iframe.title = 'Intro VSL';
+      iframe.allow = 'autoplay; fullscreen; picture-in-picture';
       iframe.allowFullscreen = true;
       heroVsl.appendChild(iframe);
     };
