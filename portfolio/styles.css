@@ -1088,6 +1088,8 @@ body.pf-body {
   border-radius: 50%;
   object-fit: cover;
   object-position: 50% 18%;
+  transform: scale(1.48);
+  transform-origin: 50% 22%;
   display: block;
   background: #0b0d13;
 }
