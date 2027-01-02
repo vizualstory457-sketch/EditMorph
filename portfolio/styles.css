@@ -1104,6 +1104,12 @@ body.pf-body {
   filter: grayscale(100%) contrast(1.08);
 }
 
+.pf-team-avatar-subhajit {
+  object-position: 52% 40%;
+  transform: scale(1.75);
+  transform-origin: 54% 44%;
+}
+
 .pf-team-name {
   margin: 0 0 4px;
   font-size: 0.96rem;
