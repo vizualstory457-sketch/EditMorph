@@ -1035,3 +1035,97 @@ body.pf-body {
     font-size: 0.7rem;
   }
 }
+
+/* Team Behind the Edits */
+.pf-team-section {
+  width: 100%;
+  margin: 24px 0 64px;
+}
+
+.pf-team-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 18px;
+}
+
+.pf-team-card {
+  width: calc(20% - 15px);
+  min-width: 170px;
+  max-width: 210px;
+  background: linear-gradient(180deg, rgba(16, 19, 28, 0.9), rgba(9, 11, 17, 0.96));
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 18px;
+  padding: 24px 16px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+}
+
+.pf-team-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(0, 102, 255, 0.58);
+  box-shadow: 0 22px 48px rgba(0, 0, 0, 0.72), 0 0 24px rgba(0, 102, 255, 0.2);
+}
+
+.pf-team-avatar-wrap {
+  width: 92px;
+  height: 92px;
+  border-radius: 50%;
+  padding: 3px;
+  background: linear-gradient(135deg, var(--pf-blue), #38bdf8);
+  box-shadow: 0 0 22px rgba(0, 102, 255, 0.36);
+  margin-bottom: 14px;
+  overflow: hidden;
+}
+
+.pf-team-avatar {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: 50% 18%;
+  display: block;
+  background: #0b0d13;
+}
+
+.pf-team-name {
+  margin: 0 0 4px;
+  font-size: 0.96rem;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.pf-team-role {
+  margin: 0;
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--pf-blue-bright);
+}
+
+@media (max-width: 768px) {
+  .pf-team-card {
+    width: calc(33.333% - 12px);
+    min-width: 150px;
+  }
+}
+
+@media (max-width: 540px) {
+  .pf-team-grid {
+    gap: 12px;
+  }
+
+  .pf-team-card {
+    width: calc(50% - 6px);
+    min-width: 0;
+    padding: 18px 12px 16px;
+  }
+
+  .pf-team-avatar-wrap {
+    width: 78px;
+    height: 78px;
+  }
+}
