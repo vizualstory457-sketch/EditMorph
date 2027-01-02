@@ -2,23 +2,22 @@
   const CATEGORIES = [
     {
       id: 'talking-head',
-      title: '1. Talking Head & Motion Graphics',
+      title: 'Talking Head & Motion Graphics',
       videos: ['1259192790', '1259192791', '1259192788', '1259192789'],
     },
     {
       id: 'ugc-healthcare',
-      title: '2. UGC & Healthcare Content',
+      title: 'UGC & Healthcare Content',
       videos: ['1259192922', '1259192923', '1259192925', '1259192924'],
     },
     {
       id: 'local-realestate',
-      title: '3. Local Business & Real Estate',
+      title: 'Local Business & Real Estate',
       videos: ['1259192440', '1259192441', '1259192439'],
     },
   ];
 
   const root = document.getElementById('pfCategoriesRoot');
-  const filterBar = document.getElementById('pfFilterBar');
   if (!root) return;
 
   const playerEntries = [];
@@ -66,11 +65,7 @@
     title.className = 'pf-cat-title';
     title.textContent = cat.title;
 
-    const count = document.createElement('span');
-    count.className = 'pf-cat-count';
-    count.textContent = `${cat.videos.length} Videos`;
-
-    header.append(title, count);
+    header.appendChild(title);
 
     const grid = document.createElement('div');
     grid.className = 'pf-work-grid';
@@ -131,22 +126,6 @@
     section.append(header, grid);
     root.appendChild(section);
   });
-
-  if (filterBar) {
-    filterBar.querySelectorAll('.pf-filter-pill').forEach((pill) => {
-      pill.addEventListener('click', () => {
-        const selected = pill.dataset.cat || 'all';
-        filterBar.querySelectorAll('.pf-filter-pill').forEach((p) => {
-          p.classList.toggle('is-active', p === pill);
-        });
-
-        root.querySelectorAll('.pf-cat-section').forEach((sec) => {
-          const match = selected === 'all' || sec.dataset.category === selected;
-          sec.style.display = match ? 'block' : 'none';
-        });
-      });
-    });
-  }
 
   window.addEventListener('load', initVimeoPlayers);
   if (document.readyState === 'complete') {
