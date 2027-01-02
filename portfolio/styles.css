@@ -221,16 +221,16 @@ body.pf-body {
 
 /* Trusted Creative Partners Marquee */
 .pf-partners-section {
-  width: 100vw;
-  margin-left: calc(50% - 50vw);
+  width: 100%;
   margin-top: 72px;
   padding: 28px 0 8px;
 }
 
 .pf-partners-header {
+  width: 100%;
   text-align: center;
   padding: 0 20px;
-  margin-bottom: 22px;
+  margin: 0 auto 22px;
 }
 
 .pf-partners-eyebrow {
