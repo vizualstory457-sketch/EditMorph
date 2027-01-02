@@ -1110,6 +1110,12 @@ body.pf-body {
   transform-origin: 54% 44%;
 }
 
+.pf-team-avatar-pabitra {
+  object-position: 48% 12%;
+  transform: translateY(6px) scale(1.82);
+  transform-origin: 48% 18%;
+}
+
 .pf-team-name {
   margin: 0 0 4px;
   font-size: 0.96rem;
